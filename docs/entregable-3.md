@@ -31,7 +31,7 @@ Se propone retirar el árbol ilustrativo porque no necesariamente representa el 
 
 ## 2. Paleta y contraste WCAG 2.2 AA
 
-La fuente única de los colores es `palette.py`. `ui.py` y `app.py` importan sus valores; el CI verifica los pares declarados y la coherencia de `.streamlit/config.toml` mediante `tests/test_contrast.py`. Ejecutar `python palette.py` para obtener todas las razones.
+La fuente única de los colores es `estilos.py`. `ui.py` y `app.py` importan sus valores; el CI verifica los pares declarados y la coherencia de `.streamlit/config.toml` mediante `tests/test_contrast.py`. Ejecutar `python estilos.py` para obtener todas las razones.
 
 | Color / uso | Hex | Fondo #111318 | Tarjeta #1B1F27 |
 |---|---|---:|---:|

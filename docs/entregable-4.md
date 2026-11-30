@@ -1,5 +1,5 @@
 [Documentación publicada](https://rick1130042.github.io/Netflix_clasificadores/)
-[Corrida verde del cierre del 30 de noviembre](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/46458861861)
+[Corrida verde del cierre del 30 de noviembre](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/46463264838)
 
 # Entregable 4 · Guía de evaluación acumulada
 
@@ -39,7 +39,7 @@ El [análisis por etapa](../prompts/analisis-sdlc.md) separa la asistencia de la
 |---|---:|---|
 | Tres cambios al flujo y ubicación | 5 | [Investigación del ciclo](../Netflix_B2_Build_Test/investigacion/claude.md). |
 | Resumen con tres preguntas | 2.5 | [Investigación B2](../Netflix_B2_Build_Test/investigacion/claude.md). |
-| Tipos numéricos visibles en la app | 3.75 | En el tablero, abrir «Ver revisión de tipos del CSV» · [validación ejecutable](../validacion_datos.py) · [corrida de datos](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/46458861861). |
+| Tipos numéricos visibles en la app | 3.75 | En el tablero, abrir «Ver revisión de tipos del CSV» · [validación ejecutable](../validacion_datos.py) · [corrida de datos](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/46463264838). |
 | Contrato de datos por columna | 3.75 | [Diccionario de 14 columnas y ausencias](../Netflix_B2_Build_Test/contrato-datos.md). |
 | Pipeline bloquea un cambio inválido | 3 | [Job rojo deliberado](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/45913862866/job/140228301485) · [reversión](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/45913928726/job/140228517554). |
 | Tabla con procedencia, orden e índice | 2 | [Implementación](../app.py) · [prueba de tabla](../tests/test_tabla.py). En «Explorar clientes», ver la tabla por segmento y la procedencia de cada columna. |
@@ -64,7 +64,7 @@ El [análisis por etapa](../prompts/analisis-sdlc.md) separa la asistencia de la
 | Criterio | Pts | Evidencia |
 |---|---:|---|
 | Producto y pipeline, número, ventana e implicación | 6 | [Investigación 4](../investigacion/metricas.md) y secciones 1–2. |
-| Seis binarios juntos en la versión publicada | 5 | Corridas de la segunda línea y URL pública. Comprobar en la misma versión el resumen sin sesión; revisión de tipos; tabla de segmentos; preguntas; contraste; y selección vacía. CI acredita los controles automatizados, y la verificación visual en Cloud completa la comprobación. |
+| Seis binarios juntos en la versión publicada | 5 | Corrida de la segunda línea (commit de la app `2357561`) y URL pública. Comprobar en la misma versión el resumen sin sesión; revisión de tipos; tabla de segmentos; preguntas; contraste; y selección vacía. CI acredita los controles automatizados, y la verificación visual en Cloud completa la comprobación. |
 | Design thinking y evolución del mockup | 5 | [Comparación y capturas](design-thinking.md). |
 | Documentación publicada por CI | 3 | [Sitio](https://rick1130042.github.io/Netflix_clasificadores/) · [workflow de publicación](https://github.com/RICK1130042/Netflix_clasificadores/actions/workflows/documentacion.yml). |
 | Prompts por etapa | 3 | [Análisis de delegación y decisiones humanas](../prompts/analisis-sdlc.md). |
