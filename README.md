@@ -36,6 +36,8 @@ Antes de usar los puntajes en una campaña real, hay que comprobar que las varia
 
 ## Entrega y evidencias
 
+[Entregable 4 · guía de evaluación de los cuatro entregables](docs/entregable-4.md).
+
 **Evaluación.** Abra el dashboard en ventana privada. La aplicación tiene cuentas de demostración para gerencia y analista. El equipo comparte esas credenciales de forma privada. La presentación final se entrega en Canvas.
 
 **Documentación viva.** [Sitio de la entrega](https://rick1130042.github.io/Netflix_clasificadores/) · [Pipeline de publicación](https://github.com/RICK1130042/Netflix_clasificadores/actions/workflows/documentacion.yml).

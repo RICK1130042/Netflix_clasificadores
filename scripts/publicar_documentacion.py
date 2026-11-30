@@ -14,7 +14,7 @@ PAGES = [
     "graficas.md", "acceso.md", "CLAUDE.md", "datos/README.md",
     "prompts/B1.md", "prompts/B2.md", "prompts/B3.md", "prompts/B4.md",
     "prompts/analisis-sdlc.md", "docs/entregable-3.md", "docs/entrega-final.md",
-    "docs/evidencia-ci.md", "docs/observaciones-21-oct.md",
+    "docs/evidencia-ci.md", "docs/entregable-4.md", "investigacion/metricas.md", "docs/observaciones-21-oct.md",
     "docs/design-thinking.md", "docs/auditoria-entrega.md",
     "investigacion/00-sdlc-genai.md", "investigacion/01-jerarquia.md",
     "investigacion/02-contraste.md", "investigacion/03-acceso.md",

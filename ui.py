@@ -18,7 +18,7 @@ import streamlit as st
 
 # ─── Paleta (tokens de diseño) ──────────────────────────────────────────────
 # Un solo lugar para los colores: si cambia la identidad visual, se cambia aquí.
-from palette import COLORES
+from estilos import COLORES
 
 _TONOS = {"normal": COLORES["texto"], "alerta": COLORES["rojo"], "ok": COLORES["verde"], "aviso": COLORES["ambar"]}
 

@@ -1,7 +1,7 @@
 import unittest
 import tomllib
 from pathlib import Path
-from palette import COLORES, PARES, contraste
+from estilos import COLORES, PARES, contraste
 
 ROOT = Path(__file__).resolve().parents[1]
 

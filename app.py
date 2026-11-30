@@ -27,8 +27,9 @@ import streamlit as st
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # para encontrar ui.py se ejecute como se ejecute
 import ui  # noqa: E402  componentes visuales compartidos
-from palette import COLORES
+from estilos import COLORES
 import auth
+from validacion_datos import CAMPOS, ResultadoValidacion, validar_dataset as auditar_csv
 from sklearn.cluster import KMeans
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
@@ -81,7 +82,38 @@ ETIQUETAS = {
 st.set_page_config(page_title="Netflix · Churn Analytics", page_icon="🎬",
                    layout="wide", initial_sidebar_state="expanded")
 ui.aplicar_estilos()
-rol = auth.iniciar_sesion()
+@st.cache_data(show_spinner=False)
+def revisar_csv_publicado(path: str, version: int) -> ResultadoValidacion:
+    return auditar_csv(pd.read_csv(path, dtype="string", keep_default_na=False))
+
+
+def mostrar_auditoria(resultado: ResultadoValidacion) -> None:
+    numericas = resultado.detalle[resultado.detalle["Columna"].isin(
+        [nombre for nombre, (tipo, _, _) in CAMPOS.items() if tipo in {"entero", "decimal"}]
+    )]
+    with st.expander("Ver revisión de tipos del CSV"):
+        st.dataframe(numericas, hide_index=True, column_order=[
+            "Columna", "Tipo esperado", "Tipo encontrado", "Nulos", "Estado",
+        ])
+
+
+def vista_publica() -> None:
+    if not CSV_FILE.is_file():
+        return
+    resultado = revisar_csv_publicado(str(CSV_FILE), CSV_FILE.stat().st_mtime_ns)
+    if not resultado.valido:
+        st.warning("El CSV de entrega no pasó el contrato de datos.")
+        return
+    st.subheader("Vista pública · resumen del dataset asignado")
+    total = len(resultado.datos)
+    cancelaron = int(resultado.datos["churned"].sum())
+    st.metric("Registros validados", f"{total:,}")
+    st.metric("Abandono observado", f"{cancelaron / total:.1%}")
+    st.caption("Fuente: datos/netflix_validado.csv · Resumen agregado. Las vistas por rol requieren acceso.")
+    mostrar_auditoria(resultado)
+
+
+rol = auth.iniciar_sesion(vista_publica)
 
 
 # ─── Carga de datos y resultados ────────────────────────────────────────────
@@ -391,7 +423,10 @@ df = None
 fecha_datos = None
 if CSV_FILE.exists():
     try:
-        df = validar_dataset(leer_csv(str(CSV_FILE), CSV_FILE.stat().st_mtime_ns))
+        auditoria = revisar_csv_publicado(str(CSV_FILE), CSV_FILE.stat().st_mtime_ns)
+        if not auditoria.valido:
+            raise ValueError("El CSV de entrega no pasó el contrato de datos.")
+        df = auditoria.datos
         fecha_datos = datetime.fromtimestamp(CSV_FILE.stat().st_mtime)
     except Exception as exc:
         st.error(f"No fue posible leer el CSV: {exc}")
@@ -447,6 +482,9 @@ auth.exigir_pagina(rol, pagina)
 st.sidebar.divider()
 st.sidebar.caption("Fuente de entrega: datos/netflix_validado.csv · tratamiento en contrato-datos.md")
 st.sidebar.caption(f"Dataset: {'disponible' if df is not None else 'sin cargar'}")
+if CSV_FILE.is_file() and df is not None:
+    with st.sidebar:
+        mostrar_auditoria(auditoria)
 if fecha_datos:
     st.sidebar.caption(f"Datos actualizados al: {fecha_datos:%d/%m/%Y}")
 st.sidebar.caption(f"Modelo exportado: {bundle['nombre_modelo'] if bundle else 'sin cargar'}")
@@ -661,7 +699,7 @@ elif pagina == "📊 Explorar clientes":
         st.dataframe(tabla_seg[["Segmento", "Clientes", "Cancelan", "Abandono (%)"]]
                      .style.format({"Clientes": "{:,}", "Cancelan": "{:,}", "Abandono (%)": "{:.1f} %"}),
                      hide_index=True, column_order=["Segmento", "Clientes", "Cancelan", "Abandono (%)"], width="stretch")
-        st.caption("CALCULADO · fuente: CSV activo del dashboard; agrupación por segmento. "
+        st.caption("CALCULADO · fuente: CSV activo del dashboard; agrupación por segmento. Segmento: categoría de la columna seleccionada (datos de origen o clúster calculado). Clientes: conteo de filas. Cancelan: suma de churned. "
                    "Tasa = clientes que cancelan / total de clientes del mismo segmento. "
                    "Ordenado de mayor a menor abandono.")
         brecha = seg["Abandono (%)"].max() - seg["Abandono (%)"].min()
