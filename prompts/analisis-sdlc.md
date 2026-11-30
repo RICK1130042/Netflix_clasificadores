@@ -9,4 +9,4 @@
 | Deploy | Orientación de Git y preparación de publicación ([B2](B2.md), [B4](B4.md)) | El usuario autorizó main. Canvas y credenciales se gestionan por el equipo. |
 | Maintain | Proponer regeneración y auditoría del CSV | No hay observaciones de campañas reales ni monitoreo histórico aportado. |
 
-[B1](B1.md) describe los límites del registro temprano. Los archivos distinguen prompts literales, extractos y síntesis documentales.
+[B1](B1.md) recupera el prompt inicial del contrato versionado y separa los cambios que el equipo documentó de la asistencia que recibió. Los archivos distinguen prompts literales, extractos y síntesis documentales.
