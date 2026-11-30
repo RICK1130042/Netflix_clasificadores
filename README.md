@@ -53,6 +53,8 @@ Antes de usar los puntajes en una campaña real, hay que comprobar que las varia
 | Evolución del diseño | [Design thinking y capturas](docs/design-thinking.md) |
 | Regresión y retroalimentación | [Corridas](docs/evidencia-ci.md) · [Observaciones de octubre](docs/observaciones-21-oct.md) · [Checklist de la rúbrica](docs/entrega-final.md) |
 
+**Evidencia de CI solicitada en la retroalimentación.** [Corrida roja de tipos con datos sintéticos](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/45913862866/job/140228301485) · [Prueba de tipos aprobada tras revertir](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/45913928726/job/140228517554) · [Corrida roja de contraste](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/45913949554) · [Contraste aprobado tras revertir](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/45913992969). Las pruebas deliberadas se hicieron en la rama de demostración. La [corrida de datos aprobada en main](https://github.com/RICK1130042/Netflix_clasificadores/actions/runs/45918245883) valida el CSV de entrega.
+
 ## Verificación local
 
 ```sh
