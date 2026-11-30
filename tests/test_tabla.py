@@ -15,6 +15,6 @@ class TestTabla(unittest.TestCase):
         self.assertIn('CALCULADO · fuente: CSV activo del dashboard', source)
     def test_navegacion_protegida_antes_del_contenido(self):
         source = Path('app.py').read_text()
-        self.assertLess(source.index('rol = auth.iniciar_sesion(vista_publica)'), source.index('pagina = st.sidebar.radio'))
+        self.assertLess(source.index('rol = auth.iniciar_sesion()'), source.index('pagina = st.sidebar.radio'))
         self.assertLess(source.index('auth.exigir_pagina(rol, pagina)'), source.index('if pagina =='))
         self.assertIn('if rol != "analista":', source)

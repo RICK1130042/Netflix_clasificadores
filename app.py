@@ -113,7 +113,9 @@ def vista_publica() -> None:
     mostrar_auditoria(resultado)
 
 
-rol = auth.iniciar_sesion(vista_publica)
+if not st.session_state.get("usuario_autenticado"):
+    vista_publica()
+rol = auth.iniciar_sesion()
 
 
 # ─── Carga de datos y resultados ────────────────────────────────────────────

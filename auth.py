@@ -9,12 +9,10 @@ PAGINAS = {
 }
 
 
-def iniciar_sesion(vista_publica=None):
+def iniciar_sesion():
     try:
         usuarios = st.secrets['usuarios']
     except (KeyError, FileNotFoundError):
-        if vista_publica is not None:
-            vista_publica()
         st.error('Falta configurar las cuentas de demostración en Secrets.')
         st.stop()
     usuario = st.session_state.get('usuario_autenticado')
@@ -28,8 +26,6 @@ def iniciar_sesion(vista_publica=None):
         return rol
     st.session_state.pop('usuario_autenticado', None)
     st.title('Netflix · Acceso al dashboard')
-    if vista_publica is not None:
-        vista_publica()
     with st.form('acceso', clear_on_submit=True):
         nombre = st.text_input('Usuario')
         clave = st.text_input('Contraseña', type='password')
